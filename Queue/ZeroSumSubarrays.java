@@ -1,12 +1,12 @@
 import java.util.*;
 
-public class ZeroSumSubarrays {
-
-    static void findSubarrays(int[] arr) {
+class ZeroSumSubarrays {
+    public static void findSubarrays(int[] arr) {
         Map<Integer, List<Integer>> map = new HashMap<>();
         int sum = 0;
 
-        map.put(0, new ArrayList<>(Arrays.asList(-1)));
+        map.put(0, new ArrayList<>());
+        map.get(0).add(-1);
 
         for (int i = 0; i < arr.length; i++) {
             sum += arr[i];

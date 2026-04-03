@@ -1,17 +1,12 @@
-import java.util.Deque;
-import java.util.LinkedList;
+import java.util.*;
 
-public class SlidingWindowMaximum {
-
-    static int[] maxSlidingWindow(int[] nums, int k) {
+class SlidingWindow {
+    public static int[] maxSlidingWindow(int[] nums, int k) {
         int n = nums.length;
-        int[] result = new int[n - k + 1];
-        Deque<Integer> dq = new LinkedList<>();
-
-        int j = 0;
+        int[] res = new int[n - k + 1];
+        Deque<Integer> dq = new ArrayDeque<>();
 
         for (int i = 0; i < n; i++) {
-
             while (!dq.isEmpty() && dq.peekFirst() <= i - k) {
                 dq.pollFirst();
             }
@@ -23,11 +18,11 @@ public class SlidingWindowMaximum {
             dq.offerLast(i);
 
             if (i >= k - 1) {
-                result[j++] = nums[dq.peekFirst()];
+                res[i - k + 1] = nums[dq.peekFirst()];
             }
         }
 
-        return result;
+        return res;
     }
 
     public static void main(String[] args) {

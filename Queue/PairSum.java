@@ -1,8 +1,7 @@
 import java.util.*;
 
-public class PairWithSum {
-
-    static boolean hasPair(int[] arr, int target) {
+class PairSum {
+    public static boolean hasPair(int[] arr, int target) {
         Set<Integer> set = new HashSet<>();
 
         for (int num : arr) {

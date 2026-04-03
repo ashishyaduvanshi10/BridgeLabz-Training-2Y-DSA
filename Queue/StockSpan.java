@@ -1,26 +1,17 @@
 import java.util.Stack;
 
-public class StockSpan {
-
-    static int[] calculateSpan(int[] price) {
+class StockSpan {
+    public static int[] calculateSpan(int[] price) {
         int n = price.length;
         int[] span = new int[n];
         Stack<Integer> s = new Stack<>();
 
-        s.push(0);
-        span[0] = 1;
-
-        for (int i = 1; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             while (!s.isEmpty() && price[s.peek()] <= price[i]) {
                 s.pop();
             }
 
-            if (s.isEmpty()) {
-                span[i] = i + 1;
-            } else {
-                span[i] = i - s.peek();
-            }
-
+            span[i] = s.isEmpty() ? (i + 1) : (i - s.peek());
             s.push(i);
         }
 

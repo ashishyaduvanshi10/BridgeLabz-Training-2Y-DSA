@@ -1,10 +1,8 @@
 import java.util.*;
 
-public class LongestConsecutive {
-
-    static int longestConsecutive(int[] nums) {
+class LongestConsecutive {
+    public static int longestSequence(int[] nums) {
         Set<Integer> set = new HashSet<>();
-
         for (int num : nums) {
             set.add(num);
         }
@@ -30,7 +28,6 @@ public class LongestConsecutive {
 
     public static void main(String[] args) {
         int[] nums = {100, 4, 200, 1, 3, 2};
-
-        System.out.println(longestConsecutive(nums));
+        System.out.println(longestSequence(nums));
     }
 }

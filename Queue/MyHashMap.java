@@ -12,20 +12,20 @@ class MyHashMap {
         }
     }
 
-    int size = 1000;
-    Node[] bucket;
+    private int size = 10;
+    private Node[] bucket;
 
-    MyHashMap() {
+    public MyHashMap() {
         bucket = new Node[size];
     }
 
-    int hash(int key) {
+    private int hash(int key) {
         return key % size;
     }
 
-    void put(int key, int value) {
-        int i = hash(key);
-        Node head = bucket[i];
+    public void put(int key, int value) {
+        int index = hash(key);
+        Node head = bucket[index];
 
         Node curr = head;
         while (curr != null) {
@@ -36,14 +36,14 @@ class MyHashMap {
             curr = curr.next;
         }
 
-        Node node = new Node(key, value);
-        node.next = head;
-        bucket[i] = node;
+        Node newNode = new Node(key, value);
+        newNode.next = head;
+        bucket[index] = newNode;
     }
 
-    int get(int key) {
-        int i = hash(key);
-        Node curr = bucket[i];
+    public int get(int key) {
+        int index = hash(key);
+        Node curr = bucket[index];
 
         while (curr != null) {
             if (curr.key == key) {
@@ -55,14 +55,14 @@ class MyHashMap {
         return -1;
     }
 
-    void remove(int key) {
-        int i = hash(key);
-        Node curr = bucket[i], prev = null;
+    public void remove(int key) {
+        int index = hash(key);
+        Node curr = bucket[index], prev = null;
 
         while (curr != null) {
             if (curr.key == key) {
                 if (prev == null) {
-                    bucket[i] = curr.next;
+                    bucket[index] = curr.next;
                 } else {
                     prev.next = curr.next;
                 }
@@ -72,14 +72,14 @@ class MyHashMap {
             curr = curr.next;
         }
     }
-}
 
-public class CustomHashMap {
     public static void main(String[] args) {
         MyHashMap map = new MyHashMap();
 
         map.put(1, 10);
         map.put(2, 20);
+        map.put(1, 30);
+
         System.out.println(map.get(1));
         map.remove(1);
         System.out.println(map.get(1));

@@ -1,22 +1,23 @@
 import java.util.Stack;
 
-public class SortStackRecursion {
-
-    static void sortStack(Stack<Integer> s) {
+class SortStack {
+    
+    public static void sort(Stack<Integer> s) {
         if (!s.isEmpty()) {
             int x = s.pop();
-            sortStack(s);
-            insertSorted(s, x);
+            sort(s);
+            insert(s, x);
         }
     }
 
-    static void insertSorted(Stack<Integer> s, int x) {
+    public static void insert(Stack<Integer> s, int x) {
         if (s.isEmpty() || s.peek() <= x) {
             s.push(x);
             return;
         }
+
         int temp = s.pop();
-        insertSorted(s, x);
+        insert(s, x);
         s.push(temp);
     }
 
@@ -27,10 +28,10 @@ public class SortStackRecursion {
         s.push(4);
         s.push(2);
 
-        sortStack(s);
+        sort(s);
 
         while (!s.isEmpty()) {
-            System.out.println(s.pop());
+            System.out.print(s.pop() + " ");
         }
     }
 }
